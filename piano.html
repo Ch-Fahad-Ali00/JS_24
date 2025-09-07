@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .animate-keypress{
+            animation: press 0.2s ease-in-out alternate;
+        }
+        @keyframes press {
+            from{
+                transform: scale(1);
+            }
+            to{
+                transform: scale(0.95);
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container d-flex py-5 justify-content-center gap-1">
+        <div class="white cards  white-1 d-flex flex-column justify-content-center align-items-center border  border-black pb-1 gap-2" style="width: 10%; height: 100%;">
+            <div class="black black-1 bg-black text-black" style="width: 50%; height: 60%;">
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+            </div>
+            <h2>A</h2>
+        </div>
+        <div class="white cards  white-2 d-flex flex-column justify-content-center align-items-center border border-1 border-black pb-1 gap-2" style="width: 10%; height: 100%;">
+            <div class="black black-2 bg-black text-black" style="width: 50%; height: 60%;">
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+            </div>
+            <h2>S</h2>
+        </div>
+        <div class=" cards white-3 d-flex flex-column justify-content-center align-items-center border border-1 border-black pb-1 gap-2" style="width: 10%; height: 100%;">
+            <div class="black black-3 bg-black text-black" style="width: 50%; height: 60%;">
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+            </div>
+            <h2>D</h2>
+        </div>
+        <div class=" cards white-4 d-flex flex-column justify-content-center align-items-center border border-1 border-black pb-1 gap-2" style="width: 10%; height: 100%;">
+            <div class="black black-4 bg-black text-black" style="width: 50%; height: 60%;">
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+            </div>
+            <h2>F</h2>
+        </div>
+        <div class="white cards  white-5 d-flex flex-column justify-content-center align-items-center border border-1 border-black pb-1 gap-2" style="width: 10%; height: 100%;">
+            <div class="black black-5 bg-black text-black" style="width: 50%; height: 60%;">
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+            </div>
+            <h2>J</h2>
+        </div>
+        <div class="white cards  white-6 d-flex flex-column justify-content-center align-items-center border border-1 border-black pb-1 gap-2" style="width: 10%; height: 100%;">
+            <div class="black black-6 bg-black text-black" style="width: 50%; height: 60%;">
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+            </div>
+            <h2>K</h2>
+        </div>
+        <div class="white cards  white-7 d-flex flex-column justify-content-center align-items-center border border-1 border-black pb-1 gap-2" style="width: 10%; height: 100%;">
+            <div class="black black-7 bg-black text-black" style="width: 50%; height: 60%;">
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+                <p>a</p>
+            </div>
+            <h2>L</h2>
+        </div>
+    </div>
+
+
+
+    <script>
+        let cards = document.querySelectorAll('.cards')
+        console.log(cards)
+        window.addEventListener(('keyup'),(e)=>{
+            if(e.key == 'A' || e.key == 'a'){
+                cards[0].classList.add('animate-keypress')
+                let a = new Audio('./a.mp3')
+                a.play()
+                setTimeout(()=>{
+                    cards[0].classList.remove('animate-keypress')
+                },200)
+            }
+        })
+        window.addEventListener(('keyup'),(e)=>{
+            if(e.key == 'S' || e.key == 's'){
+                cards[1].classList.add('animate-keypress')
+                let s = new Audio('./s.mp3')
+                s.play()
+                setTimeout(()=>{
+                    cards[1].classList.remove('animate-keypress')
+                },200)
+            }
+        })
+        window.addEventListener('keyup',(e)=>{
+            if(e.key == 'D' || e.key == 'd'){
+                cards[2].classList.add('animate-keypress')
+                let d = new Audio('./d.mp3')
+                d.play()
+                setTimeout(()=>{
+                    cards[2].classList.remove('animate-keypress')
+                },200)
+            }
+        })
+        window.addEventListener('keyup',(e)=>{
+            if(e.key == 'F' || e.key == 'f'){
+                cards[3].classList.add('animate-keypress')
+                let f = new Audio('./f.mp3')
+                f.play()
+                setTimeout(()=>{
+                    cards[3].classList.remove('animate-keypress')
+                },200)
+            }
+        })
+        window.addEventListener('keyup',(e)=>{
+            if(e.key == 'J' || e.key == 'j'){
+                cards[4].classList.add('animate-keypress')
+                let j = new Audio('./j.mp3')
+                j.play()
+                setTimeout(()=>{
+                    cards[4].classList.remove('animate-keypress')
+                },200)
+            }
+        })
+        window.addEventListener('keyup',(e)=>{
+            if(e.key == 'K' || e.key == 'k'){
+                cards[5].classList.add('animate-keypress')
+                let k = new Audio('./k.mp3')
+                k.play()
+                setTimeout(()=>{
+                    cards[5].classList.remove('animate-keypress')
+                },200)
+            }
+        })
+        window.addEventListener('keyup',(e)=>{
+            if(e.key == 'L' || e.key == 'l'){
+                cards[6].classList.add('animate-keypress')
+                let l = new Audio('./l.mp3')
+                l.play()
+                setTimeout(()=>{
+                    cards[6].classList.remove('animate-keypress')
+                },200)
+            }
+        })
+    </script>
+</body>
+</html>

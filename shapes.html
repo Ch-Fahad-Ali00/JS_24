@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make_circle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .star{
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: red;
+            position: absolute;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+
+        }
+        .circle{
+             width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: red;
+            position: absolute;
+        }
+        .square{
+             width: 20px;
+            height: 20px;
+            background-color: red;
+            position: absolute;
+            clip-path: inset(5% 9% 15% 10%);
+
+        }
+        .diamond{
+             width: 20px;
+            height: 20px;
+            background-color: red;
+            position: absolute;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+
+        }
+        .triangle{
+             width: 20px;
+            height: 20px;
+            background-color: red;
+            position: absolute;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+
+        }
+    </style>
+</head>
+<body>
+    <div class="buttons d-flex justify-content-center gap-2">
+         <button style="background-color: lightblue; font-size: 30px;" class="btn border-0 rounded-3 px-4">●</button>
+
+  <!-- Square -->
+  <button style="background-color: lightcoral; font-size: 30px;" class="btn border-0 rounded-3 px-4">■</button>
+
+  <!-- Triangle -->
+  <button style="background-color: lightgreen; font-size: 30px;" class="btn border-0 rounded-3 px-4">▲</button>
+
+  <!-- Diamond -->
+  <button style="background-color: plum; font-size: 30px;" class="btn border-0 rounded-3 px-4">◆</button>
+
+  <!-- Star -->
+  <button style="background-color: gold; font-size: 30px;" class="btn border-0 rounded-3 px-4">★</button>
+    </div>
+    
+
+
+        <script>
+            const colors = ["#FF5733", "#33FF57", "#3357FF", "#F1C40F", "#9B59B6",
+      "#1ABC9C", "#E74C3C", "#2ECC71", "#3498DB", "#E67E22",
+      "#16A085", "#2980B9", "#8E44AD", "#D35400", "#27AE60",
+      "#7F8C8D", "#2C3E50", "#BDC3C7", "#C0392B", "#95A5A6",
+      "red", "green", "blue", "yellow", "purple",
+      "pink", "orange", "brown", "cyan", "magenta"]
+
+      let count = 0
+      let btns = document.querySelectorAll('.btn')
+      let shape = 'star'
+        let body = document.querySelector('body')
+        window.addEventListener('mousemove',(e)=>{
+            if(count > colors.length ){
+                count=0
+            }
+            let x = e.clientX
+            let y = e.clientY
+            let circle = document.createElement('div')
+            circle.classList.add('star')
+            body.appendChild(circle)
+            circle.style.top = `${y}px`
+            circle.style.left = `${x}px`
+            circle.style.backgroundColor = colors[count]
+            count++
+
+             if(shape == 'circle'){
+                   circle.style.clipPath = 'circle()'
+                }
+                else if(shape=='square'){
+                    circle.style.clipPath = ' inset(5% 9% 15% 10%)'
+                }
+                else if (shape == 'triangle' ){
+                    circle.style.clipPath ='polygon(50% 0%, 0% 100%, 100% 100%)'
+                }
+                else if (shape == 'diamond'){
+                    circle.style.clipPath ='polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)'
+                    
+                }
+                else if ( shape == 'star'){
+                    circle.style.clipPath = ' polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)'
+                }
+
+            setTimeout(()=>{
+                body.removeChild(circle)
+            },200)
+
+        })
+
+        btns.forEach((item,index)=>{
+            item.addEventListener('click',()=>{
+                 if(index == 0){
+                  shape = 'circle'
+                }
+                else if(index==1){
+                    shape = 'square'
+                }
+                else if (index == 2 ){
+                    shape = 'triangle'
+                }
+                else if (index == 3){
+                    shape = 'diamond'
+                    
+                }
+                else if ( index == 4){
+                    shape = 'star'
+                }
+               
+            })
+        })
+    </script>
+</body>
+</html>
